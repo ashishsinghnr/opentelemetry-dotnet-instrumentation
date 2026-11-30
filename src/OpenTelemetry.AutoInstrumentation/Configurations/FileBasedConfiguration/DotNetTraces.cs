@@ -153,6 +153,12 @@ internal class DotNetTraces
     public object? NServiceBus { get; set; }
 
     /// <summary>
+    /// Gets or sets the OpenAI traces instrumentation configuration.
+    /// </summary>
+    [YamlMember(Alias = "openai")]
+    public object? OpenAI { get; set; }
+
+    /// <summary>
     /// Gets or sets the Oracle MDA traces instrumentation configuration.
     /// </summary>
     [YamlMember(Alias = "oraclemda")]

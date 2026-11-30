@@ -146,6 +146,13 @@ public static partial class LibraryVersion
             ]
         },
         {
+            "TestApplication.OpenAI",
+            [
+                new("2.1.0"),
+                new("2.15.0"),
+            ]
+        },
+        {
             "TestApplication.OracleMda.NetFramework",
             [
                 new("23.5.1", supportedFrameworks: [ "net472" ]),

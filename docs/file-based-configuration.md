@@ -537,6 +537,7 @@ instrumentation/development:
       mysqldata:           # MySql.Data
       npgsql:              # Npgsql
       nservicebus:         # NServiceBus
+      openai:              # OpenAI
       oraclemda:           # Oracle.ManagedDataAccess
       rabbitmq:            # RabbitMQ.Client
       quartz:              # Quartz
@@ -552,6 +553,7 @@ instrumentation/development:
       httpclient:          # HttpClient metrics
       netruntime:          # .NET Runtime metrics
       nservicebus:         # NServiceBus metrics
+      openai:              # OpenAI metrics
       process:             # Process metrics
       quartz:              # Quartz metrics
       sqlclient:           # SQL Client metrics

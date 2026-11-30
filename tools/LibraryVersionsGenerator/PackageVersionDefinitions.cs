@@ -234,6 +234,18 @@ internal static class PackageVersionDefinitions
         },
         new()
         {
+            IntegrationName = "OpenAI",
+            NugetPackageName = "OpenAI",
+            TestApplicationName = "TestApplication.OpenAI",
+            Versions =
+            [
+                // new("2.0.0"), - transitive vulnerability https://github.com/advisories/GHSA-8g4q-xg66-9fp4 (System.Text.Json 6.0.9)
+                new("2.1.0"),
+                new("*")
+            ]
+        },
+        new()
+        {
             IntegrationName = "OracleMda",
             NugetPackageName = "Oracle.ManagedDataAccess",
             TestApplicationName = "TestApplication.OracleMda.NetFramework",

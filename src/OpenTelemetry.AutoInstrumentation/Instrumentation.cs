@@ -351,6 +351,8 @@ internal static class Instrumentation
                 case MetricInstrumentation.Quartz:
                     break;
 #endif
+                case MetricInstrumentation.OpenAI:
+                    break;
                 default:
                     Logger.Warning($"Configured metric instrumentation type is not supported: {instrumentation}");
                     if (FailFastSettings.Value.FailFast)
@@ -432,6 +434,8 @@ internal static class Instrumentation
                 case TracerInstrumentation.AdoNet:
                     break;
                 case TracerInstrumentation.Sqlite:
+                    break;
+                case TracerInstrumentation.OpenAI:
                     break;
                 default:
                     Logger.Warning($"Configured trace instrumentation type is not supported: {instrumentation}");

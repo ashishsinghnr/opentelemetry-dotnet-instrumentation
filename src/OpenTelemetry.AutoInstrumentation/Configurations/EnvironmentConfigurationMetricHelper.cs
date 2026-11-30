@@ -61,6 +61,7 @@ internal static class EnvironmentConfigurationMetricHelper
 #if NET
                 MetricInstrumentation.Quartz => builder.AddMeter("Quartz"),
 #endif
+                MetricInstrumentation.OpenAI => Wrappers.AddOpenAIInstrumentation(builder),
                 _ => null,
             };
         }
@@ -207,6 +208,13 @@ internal static class EnvironmentConfigurationMetricHelper
             DelayedInitialization.Metrics.AddHttpClient(lazyInstrumentationLoader);
             return builder.AddMeter("OpenTelemetry.Instrumentation.Http");
 #endif
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static MeterProviderBuilder AddOpenAIInstrumentation(MeterProviderBuilder builder)
+        {
+            OpenAITelemetrySwitch.Enable();
+            return builder.AddMeter("OpenAI.*");
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]

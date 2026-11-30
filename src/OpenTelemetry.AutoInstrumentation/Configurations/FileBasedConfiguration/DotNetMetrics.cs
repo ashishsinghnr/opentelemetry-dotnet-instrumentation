@@ -55,6 +55,12 @@ internal class DotNetMetrics
     public object? NServiceBus { get; set; }
 
     /// <summary>
+    /// Gets or sets the OpenAI metrics instrumentation configuration.
+    /// </summary>
+    [YamlMember(Alias = "openai")]
+    public object? OpenAI { get; set; }
+
+    /// <summary>
     /// Gets or sets the process metrics instrumentation configuration.
     /// </summary>
     [YamlMember(Alias = "process")]

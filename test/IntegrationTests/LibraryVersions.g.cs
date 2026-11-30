@@ -315,6 +315,22 @@ public static partial class LibraryVersion
             return theoryData;
         }
     }
+    public static TheoryData<string> OpenAI
+    {
+        get
+        {
+            TheoryData<string> theoryData =
+            [
+#if DEFAULT_TEST_PACKAGE_VERSIONS
+                string.Empty,
+#else
+                "2.1.0",
+                "2.15.0",
+#endif
+            ];
+            return theoryData;
+        }
+    }
     public static TheoryData<string> OracleMda
     {
         get
@@ -566,6 +582,7 @@ public static partial class LibraryVersion
        { "MySqlData", MySqlData },
        { "Npgsql", Npgsql },
        { "NServiceBus", NServiceBus },
+       { "OpenAI", OpenAI },
        { "OracleMda", OracleMda },
        { "OracleMdaCore", OracleMdaCore },
        { "Quartz", Quartz },

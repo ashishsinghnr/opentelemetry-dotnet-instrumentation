@@ -47,6 +47,7 @@ public class ParserInstrumentationTests
 #endif
             "npgsql",
             "nservicebus",
+            "openai",
             "oraclemda",
             "rabbitmq",
             "quartz",
@@ -91,6 +92,7 @@ public class ParserInstrumentationTests
             "httpclient",
             "netruntime",
             "nservicebus",
+            "openai",
             "process",
 #if NET
             "quartz",

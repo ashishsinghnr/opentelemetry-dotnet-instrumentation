@@ -341,6 +341,7 @@ public sealed class SettingsTests
 #endif
     [InlineData("ADONET", TracerInstrumentation.AdoNet)]
     [InlineData("SQLITE", TracerInstrumentation.Sqlite)]
+    [InlineData("OPENAI", TracerInstrumentation.OpenAI)]
     internal void TracerSettings_Instrumentations_SupportedValues(string tracerInstrumentation, TracerInstrumentation expectedTracerInstrumentation)
     {
         using var envScope = new EnvironmentScope(new Dictionary<string, string?>()
@@ -390,6 +391,7 @@ public sealed class SettingsTests
 #if NET
     [InlineData("QUARTZ", MetricInstrumentation.Quartz)]
 #endif
+    [InlineData("OPENAI", MetricInstrumentation.OpenAI)]
     internal void MeterSettings_Instrumentations_SupportedValues(string meterInstrumentation, MetricInstrumentation expectedMetricInstrumentation)
     {
         using var envScope = new EnvironmentScope(new Dictionary<string, string?>

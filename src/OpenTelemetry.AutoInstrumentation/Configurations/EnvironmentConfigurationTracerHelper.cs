@@ -47,6 +47,7 @@ internal static class EnvironmentConfigurationTracerHelper
                 TracerInstrumentation.RabbitMq => builder.AddSource("RabbitMQ.Client.Publisher").AddSource("RabbitMQ.Client.Subscriber"),
                 TracerInstrumentation.StackExchangeRedis => builder.AddSource("OpenTelemetry.Instrumentation.StackExchangeRedis"),
                 TracerInstrumentation.MongoDB => builder.AddSource("MongoDB.Driver"),
+                TracerInstrumentation.OpenAI => Wrappers.AddOpenAIInstrumentation(builder),
 #if NET
                 TracerInstrumentation.AspNetCore => Wrappers.AddAspNetCoreInstrumentation(builder, pluginManager, lazyInstrumentationLoader, settings),
                 TracerInstrumentation.MassTransit => builder.AddSource("MassTransit"),
@@ -305,6 +306,13 @@ internal static class EnvironmentConfigurationTracerHelper
         {
             AppContext.SetSwitch("Azure.Experimental.EnableActivitySource", true);
             return builder.AddSource("Azure.*");
+        }
+
+        [MethodImpl(MethodImplOptions.NoInlining)]
+        public static TracerProviderBuilder AddOpenAIInstrumentation(TracerProviderBuilder builder)
+        {
+            OpenAITelemetrySwitch.Enable();
+            return builder.AddSource("OpenAI.*");
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]

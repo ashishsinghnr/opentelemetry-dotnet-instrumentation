@@ -56,6 +56,11 @@ internal enum MetricInstrumentation
     /// <summary>
     /// Quartz instrumentation.
     /// </summary>
-    Quartz = 9
+    Quartz = 9,
 #endif
+
+    /// <summary>
+    /// OpenAI .NET SDK instrumentation.
+    /// </summary>
+    OpenAI = 10
 }

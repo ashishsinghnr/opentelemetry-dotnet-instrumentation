@@ -10,6 +10,8 @@ This component adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 ### Added
 
 - Added trace context propagation support for Npgsql 11.
+- Added `OPENAI` traces and metrics instrumentation for the
+  [OpenAI .NET SDK](https://www.nuget.org/packages/OpenAI) ≥2.1.0.
 
 ### Changed
 

@@ -26,6 +26,7 @@ instrumentation/development:
       mysqldata:
       npgsql:
       nservicebus:
+      openai:
       oraclemda:
       rabbitmq:
       quartz:
@@ -44,6 +45,7 @@ instrumentation/development:
       httpclient:
       netruntime:
       nservicebus:
+      openai:
       process:
       quartz:
       sqlclient:
